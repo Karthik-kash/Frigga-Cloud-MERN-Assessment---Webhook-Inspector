@@ -1,0 +1,108 @@
+<!DOCTYPE html><html lang="en" class="dark"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sign in — Northwind Studio</title>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+    <link rel="stylesheet" href="/css/app.css">
+  <script src="/js/theme-init.js"></script>
+</head>
+<body class="bg-light-background dark:bg-dark-background text-light-text dark:text-dark-text font-body text-body antialiased">
+  <div class="min-h-screen flex flex-col justify-between p-lg md:p-xl">
+    <header class="flex items-center justify-between max-w-content-max-width w-full mx-auto">
+      <div class="flex items-center gap-sm">
+        <span class="inline-flex items-center justify-center w-[28px] h-[28px] rounded-sm bg-light-surface-raised dark:bg-dark-surface-raised border border-light-border dark:border-dark-border font-label text-label text-light-text dark:text-dark-text">NW</span>
+        <span data-design-text-token="body" class="font-body text-body font-semibold text-light-text dark:text-dark-text">Northwind Studio</span>
+      </div>
+      <button id="theme-toggle" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Toggle color theme" class="inline-flex items-center gap-xs h-[36px] px-md rounded-md border border-light-border dark:border-dark-border bg-light-surface dark:bg-dark-surface text-light-text-muted dark:text-dark-text-muted hover:text-light-text dark:hover:text-dark-text hover:bg-light-surface-raised dark:hover:bg-dark-surface-raised focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-accent dark:focus-visible:ring-dark-accent transition-colors duration-state-change ease-state-change">
+        <span id="theme-icon" class="material-symbols-outlined text-[16px]" aria-hidden="true">light_mode</span>
+        <span id="theme-label" data-design-text-token="small" class="font-small text-small">Light</span>
+      </button>
+    </header>
+
+    <main class="flex-1 flex items-center justify-center py-2xl">
+      <article data-component-id="card-elevated" data-component-type="card" data-component-variant="outlined" class="w-full max-w-[420px] bg-light-surface dark:bg-dark-surface border border-light-border dark:border-dark-border rounded-lg p-xl md:p-2xl flex flex-col gap-xl">
+        <header class="flex flex-col gap-xs">
+          <span data-design-text-token="label" class="font-label text-label uppercase text-light-text-muted dark:text-dark-text-muted">000 / WORKSPACE ACCESS</span>
+          <h1 data-design-text-token="h1" class="font-h1 text-h1 text-light-text dark:text-dark-text">Sign in to Northwind</h1>
+          <p data-design-text-token="body" class="font-body text-body text-light-text-muted dark:text-dark-text-muted">
+            Editorial workspace for multilingual publishing.
+          </p>
+        </header>
+
+        <div id="login-alert" role="alert" hidden class="rounded-md border border-light-danger dark:border-dark-danger bg-light-danger/10 dark:bg-dark-danger/10 px-md py-sm font-small text-small text-light-danger dark:text-dark-danger flex items-center gap-sm">
+          <span class="material-symbols-outlined text-[16px]" aria-hidden="true">error</span>
+          <span id="login-alert-text" data-design-text-token="small">Invalid email or password.</span>
+        </div>
+
+        <form id="login-form" class="flex flex-col gap-lg" novalidate>
+          <label data-component-id="input-field-icon" data-component-type="input-field" data-component-variant="with-icon" class="flex flex-col gap-xs">
+            <span data-design-text-token="small" class="font-small text-small font-medium text-light-text dark:text-dark-text">Work email</span>
+            <div class="relative flex items-center">
+              <span class="material-symbols-outlined text-[16px] text-light-text-muted dark:text-dark-text-muted absolute left-md pointer-events-none" aria-hidden="true">mail</span>
+              <input id="login-email" type="email" placeholder="clara@northwind.studio" autocomplete="email" required class="h-[36px] w-full rounded-md bg-light-surface dark:bg-dark-surface border border-light-border dark:border-dark-border pl-[36px] pr-md font-body text-body text-light-text dark:text-dark-text placeholder:text-light-text-muted dark:placeholder:text-dark-text-muted focus:outline-none focus:border-light-accent dark:focus:border-dark-accent focus:ring-2 focus:ring-light-accent/30 dark:focus:ring-dark-accent/30">
+            </div>
+            <span id="email-error" hidden data-design-text-token="small" class="font-small text-small text-light-danger dark:text-dark-danger">Enter a valid work email address</span>
+          </label>
+
+          <div class="flex flex-col gap-xs">
+            <div class="flex items-center justify-between">
+              <label for="login-password" data-design-text-token="small" class="font-small text-small font-medium text-light-text dark:text-dark-text">Password</label>
+              <button type="button" id="forgot-btn" class="font-small text-small text-light-accent dark:text-dark-accent hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-accent dark:focus-visible:ring-dark-accent rounded-sm">
+                <span data-design-text-token="small">Forgot password?</span>
+              </button>
+            </div>
+            <div class="relative flex items-center">
+              <span class="material-symbols-outlined text-[16px] text-light-text-muted dark:text-dark-text-muted absolute left-md pointer-events-none" aria-hidden="true">lock</span>
+              <input id="login-password" type="password" placeholder="Enter your password" autocomplete="current-password" required class="h-[36px] w-full rounded-md bg-light-surface dark:bg-dark-surface border border-light-border dark:border-dark-border pl-[36px] pr-[40px] font-body text-body text-light-text dark:text-dark-text placeholder:text-light-text-muted dark:placeholder:text-dark-text-muted focus:outline-none focus:border-light-accent dark:focus:border-dark-accent focus:ring-2 focus:ring-light-accent/30 dark:focus:ring-dark-accent/30">
+              <button type="button" id="toggle-password" aria-label="Show password" class="absolute right-xs w-[28px] h-[28px] inline-flex items-center justify-center rounded-sm text-light-text-muted dark:text-dark-text-muted hover:text-light-text dark:hover:text-dark-text focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-accent dark:focus-visible:ring-dark-accent">
+                <span id="eye-icon" class="material-symbols-outlined text-[16px]" aria-hidden="true">visibility</span>
+              </button>
+            </div>
+            <span id="password-error" hidden data-design-text-token="small" class="font-small text-small text-light-danger dark:text-dark-danger">Password must be at least 8 characters</span>
+          </div>
+
+          <div class="flex items-center justify-between">
+            <label class="inline-flex items-center gap-sm cursor-pointer">
+              <input id="remember-me" type="checkbox" checked class="w-[16px] h-[16px] rounded-sm border-light-border dark:border-dark-border bg-light-surface dark:bg-dark-surface text-light-accent dark:text-dark-accent focus:ring-light-accent dark:focus:ring-dark-accent">
+              <span data-design-text-token="small" class="font-small text-small text-light-text-muted dark:text-dark-text-muted">Keep session for 14 days</span>
+            </label>
+          </div>
+
+          <button id="login-submit" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="submit" class="inline-flex items-center justify-center gap-sm h-[36px] w-full px-lg rounded-md bg-light-accent dark:bg-dark-accent text-light-accent-contrast dark:text-dark-accent-contrast font-medium text-body hover:bg-light-accent-hover dark:hover:bg-dark-accent-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-accent dark:focus-visible:ring-dark-accent transition-colors duration-state-change ease-state-change">
+            <span id="login-spinner" hidden class="material-symbols-outlined text-[16px] animate-spin" aria-hidden="true">progress_activity</span>
+            <span id="login-btn-text" data-design-text-token="body">Sign in to workspace</span>
+          </button>
+        </form>
+
+        <div id="reset-panel" hidden class="pt-md border-t border-light-border dark:border-dark-border flex flex-col gap-sm">
+          <p data-design-text-token="small" class="font-small text-small text-light-text-muted dark:text-dark-text-muted">
+            Enter your email above and we will send a single-use sign-in link.
+          </p>
+          <div class="flex items-center gap-sm">
+            <button type="button" id="send-reset-btn" class="inline-flex items-center justify-center h-[36px] px-md rounded-md border border-light-border dark:border-dark-border text-light-text dark:text-dark-text font-small text-small hover:bg-light-surface-raised dark:hover:bg-dark-surface-raised transition-colors duration-state-change">
+              <span data-design-text-token="small">Send recovery link</span>
+            </button>
+            <span id="reset-sent" hidden data-design-text-token="small" class="font-small text-small text-light-success dark:text-dark-success">Link dispatched</span>
+          </div>
+        </div>
+
+        <footer class="pt-lg border-t border-light-border dark:border-dark-border flex items-center justify-between">
+          <span data-design-text-token="small" class="font-small text-small text-light-text-muted dark:text-dark-text-muted">New organization?</span>
+          <a href="/register.html" class="font-small text-small font-medium text-light-accent dark:text-dark-accent hover:underline">
+            <span data-design-text-token="small">Create workspace</span>
+          </a>
+        </footer>
+      </article>
+    </main>
+
+    <footer class="max-w-content-max-width w-full mx-auto flex items-center justify-between text-light-text-muted dark:text-dark-text-muted">
+      <span data-design-text-token="label" class="font-label text-label uppercase">NORTHWIND STUDIO</span>
+      <span data-design-text-token="code" class="font-code text-code">WORKSPACE ACCESS</span>
+    </footer>
+  </div>
+
+    <script src="/js/core.js"></script>
+  <script src="/js/login.js"></script>
+</body></html>

@@ -1,0 +1,234 @@
+<!DOCTYPE html><html lang="en" class="dark"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pages — Northwind Studio</title>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+    <link rel="stylesheet" href="/css/app.css">
+  <script src="/js/theme-init.js"></script>
+</head>
+<body class="bg-light-background dark:bg-dark-background text-light-text dark:text-dark-text font-body text-body antialiased">
+  <div class="min-h-screen flex bg-light-background dark:bg-dark-background">
+    <div id="sidebar-backdrop" hidden class="fixed inset-0 z-30 bg-dark-background/60 lg:hidden"></div>
+
+    <!-- Sidebar -->
+    <aside id="app-sidebar" class="fixed lg:sticky top-0 left-0 z-40 min-h-screen w-[240px] shrink-0 bg-light-surface dark:bg-dark-surface border-r border-light-border dark:border-dark-border flex flex-col justify-between -translate-x-full lg:translate-x-0 transition-transform duration-state-change ease-state-change">
+      <div class="flex flex-col">
+        <div class="h-[56px] px-lg border-b border-light-border dark:border-dark-border flex items-center justify-between gap-sm">
+          <a href="/dashboard.html" class="flex items-center gap-sm min-w-0">
+            <span class="inline-flex items-center justify-center w-[28px] h-[28px] shrink-0 rounded-sm bg-light-surface-raised dark:bg-dark-surface-raised border border-light-border dark:border-dark-border font-label text-label text-light-text dark:text-dark-text">NW</span>
+            <span class="sidebar-label font-body text-body font-semibold text-light-text dark:text-dark-text truncate">Northwind</span>
+          </a>
+          <button id="sidebar-collapse-btn" type="button" aria-label="Collapse sidebar" class="hidden lg:inline-flex items-center justify-center w-[28px] h-[28px] rounded-sm text-light-text-muted dark:text-dark-text-muted hover:text-light-text dark:hover:text-dark-text hover:bg-light-surface-raised dark:hover:bg-dark-surface-raised">
+            <span class="material-symbols-outlined text-[16px]" aria-hidden="true">dock_to_left</span>
+          </button>
+        </div>
+
+        <nav aria-label="Primary navigation" class="p-md flex flex-col gap-xs">
+          <a href="/dashboard.html" class="h-[36px] px-md rounded-md flex items-center gap-md text-light-text-muted dark:text-dark-text-muted hover:text-light-text dark:hover:text-dark-text hover:bg-light-surface-raised dark:hover:bg-dark-surface-raised text-body transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px] shrink-0" aria-hidden="true">dashboard</span>
+            <span class="sidebar-label truncate" data-design-text-token="body">Dashboard</span>
+          </a>
+          <a href="/pages.html" aria-current="page" class="h-[36px] px-md rounded-md flex items-center gap-md bg-light-surface-raised dark:bg-dark-surface-raised text-light-text dark:text-dark-text font-medium text-body">
+            <span class="material-symbols-outlined text-[20px] text-light-accent dark:text-dark-accent shrink-0" aria-hidden="true">article</span>
+            <span class="sidebar-label truncate" data-design-text-token="body">Pages</span>
+          </a>
+          <a href="/media.html" class="h-[36px] px-md rounded-md flex items-center gap-md text-light-text-muted dark:text-dark-text-muted hover:text-light-text dark:hover:text-dark-text hover:bg-light-surface-raised dark:hover:bg-dark-surface-raised text-body transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px] shrink-0" aria-hidden="true">perm_media</span>
+            <span class="sidebar-label truncate" data-design-text-token="body">Media</span>
+          </a>
+          <a href="/forms-inbox.html" class="h-[36px] px-md rounded-md flex items-center gap-md text-light-text-muted dark:text-dark-text-muted hover:text-light-text dark:hover:text-dark-text hover:bg-light-surface-raised dark:hover:bg-dark-surface-raised text-body transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px] shrink-0" aria-hidden="true">inbox</span>
+            <span class="sidebar-label truncate" data-design-text-token="body">Forms inbox</span>
+          </a>
+          <a href="/redirects.html" class="h-[36px] px-md rounded-md flex items-center gap-md text-light-text-muted dark:text-dark-text-muted hover:text-light-text dark:hover:text-dark-text hover:bg-light-surface-raised dark:hover:bg-dark-surface-raised text-body transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px] shrink-0" aria-hidden="true">alt_route</span>
+            <span class="sidebar-label truncate" data-design-text-token="body">Redirects</span>
+          </a>
+          <a href="/seo.html" class="h-[36px] px-md rounded-md flex items-center gap-md text-light-text-muted dark:text-dark-text-muted hover:text-light-text dark:hover:text-dark-text hover:bg-light-surface-raised dark:hover:bg-dark-surface-raised text-body transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px] shrink-0" aria-hidden="true">travel_explore</span>
+            <span class="sidebar-label truncate" data-design-text-token="body">SEO</span>
+          </a>
+          <a href="/languages.html" class="h-[36px] px-md rounded-md flex items-center gap-md text-light-text-muted dark:text-dark-text-muted hover:text-light-text dark:hover:text-dark-text hover:bg-light-surface-raised dark:hover:bg-dark-surface-raised text-body transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px] shrink-0" aria-hidden="true">translate</span>
+            <span class="sidebar-label truncate" data-design-text-token="body">Languages</span>
+          </a>
+          <a href="/agents.html" class="h-[36px] px-md rounded-md flex items-center gap-md text-light-text-muted dark:text-dark-text-muted hover:text-light-text dark:hover:text-dark-text hover:bg-light-surface-raised dark:hover:bg-dark-surface-raised text-body transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px] shrink-0" aria-hidden="true">smart_toy</span>
+            <span class="sidebar-label truncate" data-design-text-token="body">Agents</span>
+          </a>
+          <a href="/settings.html" class="h-[36px] px-md rounded-md flex items-center gap-md text-light-text-muted dark:text-dark-text-muted hover:text-light-text dark:hover:text-dark-text hover:bg-light-surface-raised dark:hover:bg-dark-surface-raised text-body transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px] shrink-0" aria-hidden="true">tune</span>
+            <span class="sidebar-label truncate" data-design-text-token="body">Settings</span>
+          </a>
+        </nav>
+      </div>
+
+      <div class="p-md border-t border-light-border dark:border-dark-border flex items-center justify-between gap-sm">
+        <div class="flex items-center gap-sm min-w-0">
+          <span id="nw-user-initials" class="inline-flex items-center justify-center w-[28px] h-[28px] shrink-0 rounded-sm bg-light-surface-raised dark:bg-dark-surface-raised border border-light-border dark:border-dark-border font-small text-small font-medium text-light-text dark:text-dark-text">CL</span>
+          <div class="sidebar-label flex flex-col min-w-0">
+            <span id="nw-user-name" data-design-text-token="small" class="font-small text-small font-medium text-light-text dark:text-dark-text truncate">Clara Lindholm</span>
+            <span id="nw-user-title" data-design-text-token="small" class="font-small text-small text-light-text-muted dark:text-dark-text-muted truncate">Editor-in-Chief</span>
+          </div>
+        </div>
+        <a id="nw-logout" href="/login.html" aria-label="Sign out" class="sidebar-label inline-flex items-center justify-center w-[28px] h-[28px] rounded-sm text-light-text-muted dark:text-dark-text-muted hover:text-light-text dark:hover:text-dark-text hover:bg-light-surface-raised dark:hover:bg-dark-surface-raised">
+          <span class="material-symbols-outlined text-[16px]" aria-hidden="true">logout</span>
+        </a>
+      </div>
+    </aside>
+
+    <!-- Main Column -->
+    <div class="flex-1 flex flex-col min-w-0">
+      <header class="sticky top-0 z-20 h-[56px] bg-light-surface dark:bg-dark-surface border-b border-light-border dark:border-dark-border px-lg md:px-xl flex items-center justify-between gap-md">
+        <div class="flex items-center gap-md min-w-0">
+          <button id="mobile-menu-btn" type="button" aria-label="Open navigation" class="lg:hidden inline-flex items-center justify-center w-[36px] h-[36px] rounded-md text-light-text-muted dark:text-dark-text-muted hover:bg-light-surface-raised dark:hover:bg-dark-surface-raised">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">menu</span>
+          </button>
+          <div class="flex items-center gap-sm min-w-0">
+            <span data-design-text-token="label" class="font-label text-label uppercase text-light-text-muted dark:text-dark-text-muted hidden sm:inline">002 /</span>
+            <h1 data-design-text-token="h2" class="font-h2 text-h2 text-light-text dark:text-dark-text truncate">Pages</h1>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-sm">
+          <button id="cmd-trigger" type="button" class="inline-flex items-center gap-sm h-[36px] px-md rounded-md border border-light-border dark:border-dark-border bg-light-background dark:bg-dark-background text-light-text-muted dark:text-dark-text-muted hover:text-light-text dark:hover:text-dark-text hover:bg-light-surface-raised dark:hover:bg-dark-surface-raised transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[16px]" aria-hidden="true">search</span>
+            <span data-design-text-token="small" class="font-small text-small hidden sm:inline">Jump to...</span>
+            <kbd data-design-text-token="code" class="font-code text-code px-xs rounded-sm bg-light-surface-raised dark:bg-dark-surface-raised border border-light-border dark:border-dark-border hidden sm:inline">⌘K</kbd>
+          </button>
+          <button id="theme-toggle" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Toggle color theme" class="inline-flex items-center gap-xs h-[36px] px-md rounded-md border border-light-border dark:border-dark-border bg-light-surface dark:bg-dark-surface text-light-text-muted dark:text-dark-text-muted hover:text-light-text dark:hover:text-dark-text hover:bg-light-surface-raised dark:hover:bg-dark-surface-raised focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-accent dark:focus-visible:ring-dark-accent transition-colors duration-state-change">
+            <span id="theme-icon" class="material-symbols-outlined text-[16px]" aria-hidden="true">light_mode</span>
+            <span id="theme-label" data-design-text-token="small" class="font-small text-small hidden md:inline">Light</span>
+          </button>
+        </div>
+      </header>
+
+      <main class="flex-1 w-full max-w-content-max-width mx-auto p-lg md:p-xl flex flex-col gap-lg">
+        <!-- Page Switcher & Actions Bar -->
+        <div class="flex flex-wrap items-center justify-between gap-md pb-md border-b border-light-border dark:border-dark-border">
+          <div class="flex flex-wrap items-center gap-sm">
+            <label for="page-selector" class="font-label text-label uppercase text-light-text-muted dark:text-dark-text-muted">ENTRY:</label>
+            <select id="page-selector" class="h-[36px] rounded-md bg-light-surface dark:bg-dark-surface border border-light-border dark:border-dark-border px-md font-code text-code text-light-text dark:text-dark-text focus:outline-none focus:border-light-accent dark:focus:border-dark-accent focus:ring-2 focus:ring-light-accent/30 dark:focus:ring-dark-accent/30"></select>
+            <span id="status-pill" class="inline-flex items-center px-sm py-xs rounded-sm font-small text-small bg-light-success/15 dark:bg-dark-success/15 text-light-success dark:text-dark-success">Published</span>
+          </div>
+
+          <div class="flex items-center gap-sm">
+            <button id="new-page-btn" type="button" class="inline-flex items-center gap-xs h-[36px] px-md rounded-md border border-light-border dark:border-dark-border text-light-text dark:text-dark-text font-small text-small font-medium hover:bg-light-surface-raised dark:hover:bg-dark-surface-raised">
+              <span class="material-symbols-outlined text-[16px]" aria-hidden="true">add</span>
+              <span>New page</span>
+            </button>
+            <button id="save-draft-btn" type="button" class="inline-flex items-center justify-center h-[36px] px-md rounded-md border border-light-border dark:border-dark-border text-light-text dark:text-dark-text font-medium text-body hover:bg-light-surface-raised dark:hover:bg-dark-surface-raised">
+              <span>Save draft</span>
+            </button>
+            <button id="publish-btn" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" class="inline-flex items-center justify-center gap-xs h-[36px] px-lg rounded-md bg-light-accent dark:bg-dark-accent text-light-accent-contrast dark:text-dark-accent-contrast font-medium text-body hover:bg-light-accent-hover dark:hover:bg-dark-accent-hover">
+              <span>Publish</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Split-View Editor -->
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-lg items-start">
+          <!-- Left: Form Editor -->
+          <section aria-label="Page content editor" class="bg-light-surface dark:bg-dark-surface border border-light-border dark:border-dark-border rounded-lg p-lg flex flex-col gap-lg">
+            <div class="flex items-center justify-between">
+              <span data-design-text-token="label" class="font-label text-label uppercase text-light-text-muted dark:text-dark-text-muted">EDITOR</span>
+              <span id="dirty-indicator" hidden data-design-text-token="small" class="font-small text-small text-light-warning dark:text-dark-warning">Unsaved changes</span>
+            </div>
+
+            <form id="editor-form" class="flex flex-col gap-md">
+              <div class="grid grid-cols-1 sm:grid-cols-3 gap-md">
+                <label class="sm:col-span-2 flex flex-col gap-xs">
+                  <span data-design-text-token="small" class="font-small text-small font-medium">Page title</span>
+                  <input id="ed-title" type="text" class="h-[36px] rounded-md bg-light-background dark:bg-dark-background border border-light-border dark:border-dark-border px-md font-body text-body text-light-text dark:text-dark-text focus:outline-none focus:border-light-accent dark:focus:border-dark-accent focus:ring-2 focus:ring-light-accent/30 dark:focus:ring-dark-accent/30">
+                </label>
+                <label class="flex flex-col gap-xs">
+                  <span data-design-text-token="small" class="font-small text-small font-medium">Locale</span>
+                  <select id="ed-locale" class="h-[36px] rounded-md bg-light-background dark:bg-dark-background border border-light-border dark:border-dark-border px-md font-code text-code text-light-text dark:text-dark-text focus:outline-none focus:border-light-accent dark:focus:border-dark-accent focus:ring-2 focus:ring-light-accent/30 dark:focus:ring-dark-accent/30"></select>
+                </label>
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-md">
+                <label class="flex flex-col gap-xs">
+                  <span data-design-text-token="small" class="font-small text-small font-medium">URL slug</span>
+                  <input id="ed-slug" type="text" class="h-[36px] rounded-md bg-light-background dark:bg-dark-background border border-light-border dark:border-dark-border px-md font-code text-code text-light-text dark:text-dark-text focus:outline-none focus:border-light-accent dark:focus:border-dark-accent focus:ring-2 focus:ring-light-accent/30 dark:focus:ring-dark-accent/30">
+                </label>
+                <label class="flex flex-col gap-xs">
+                  <span data-design-text-token="small" class="font-small text-small font-medium">Category tag</span>
+                  <input id="ed-tag" type="text" class="h-[36px] rounded-md bg-light-background dark:bg-dark-background border border-light-border dark:border-dark-border px-md font-body text-body text-light-text dark:text-dark-text focus:outline-none focus:border-light-accent dark:focus:border-dark-accent focus:ring-2 focus:ring-light-accent/30 dark:focus:ring-dark-accent/30">
+                </label>
+              </div>
+
+              <label class="flex flex-col gap-xs">
+                <span data-design-text-token="small" class="font-small text-small font-medium">Standfirst / Summary</span>
+                <textarea id="ed-summary" rows="2" class="rounded-md bg-light-background dark:bg-dark-background border border-light-border dark:border-dark-border p-md font-body text-body text-light-text dark:text-dark-text focus:outline-none focus:border-light-accent dark:focus:border-dark-accent focus:ring-2 focus:ring-light-accent/30 dark:focus:ring-dark-accent/30"></textarea>
+              </label>
+
+              <label class="flex flex-col gap-xs">
+                <div class="flex items-center justify-between">
+                  <span data-design-text-token="small" class="font-small text-small font-medium">Editorial Body (Markdown)</span>
+                  <span id="word-count" data-design-text-token="code" class="font-code text-code text-light-text-muted dark:text-dark-text-muted">0 words</span>
+                </div>
+                <textarea id="ed-body" rows="11" class="rounded-md bg-light-background dark:bg-dark-background border border-light-border dark:border-dark-border p-md font-code text-code text-light-text dark:text-dark-text focus:outline-none focus:border-light-accent dark:focus:border-dark-accent focus:ring-2 focus:ring-light-accent/30 dark:focus:ring-dark-accent/30"></textarea>
+              </label>
+
+              <div class="pt-md border-t border-light-border dark:border-dark-border flex items-center justify-between">
+                <button id="delete-page-btn" type="button" class="inline-flex items-center justify-center h-[36px] px-md rounded-md border border-light-danger dark:border-dark-danger text-light-danger dark:text-dark-danger font-small text-small hover:bg-light-danger/10 dark:hover:bg-dark-danger/10">
+                  Delete page
+                </button>
+                <span id="ed-rev" data-design-text-token="code" class="font-code text-code text-light-text-muted dark:text-dark-text-muted">REV 14 · AUTO-SYNC</span>
+              </div>
+            </form>
+          </section>
+
+          <!-- Right: Live Preview -->
+          <section aria-label="Live editorial preview" class="bg-light-surface dark:bg-dark-surface border border-light-border dark:border-dark-border rounded-lg overflow-hidden flex flex-col">
+            <div class="h-[44px] px-lg bg-light-surface-raised dark:bg-dark-surface-raised border-b border-light-border dark:border-dark-border flex items-center justify-between gap-sm">
+              <div class="flex items-center gap-sm min-w-0">
+                <span data-design-text-token="label" class="font-label text-label uppercase text-light-text-muted dark:text-dark-text-muted">LIVE PREVIEW</span>
+                <span id="pv-url" data-design-text-token="code" class="font-code text-code text-light-text-muted dark:text-dark-text-muted truncate">https://northwind.press/en-us/journal/winter-dispatch</span>
+              </div>
+              <div class="flex items-center gap-xs shrink-0">
+                <button type="button" id="pv-desktop-btn" class="h-[28px] px-sm rounded-sm bg-light-surface dark:bg-dark-surface border border-light-border dark:border-dark-border font-small text-small text-light-text dark:text-dark-text">Desktop</button>
+                <button type="button" id="pv-mobile-btn" class="h-[28px] px-sm rounded-sm font-small text-small text-light-text-muted dark:text-dark-text-muted hover:text-light-text dark:hover:text-dark-text">Mobile</button>
+              </div>
+            </div>
+
+            <div class="p-xl bg-light-background dark:bg-dark-background min-h-[540px] flex justify-center">
+              <article id="pv-frame" class="w-full bg-light-surface dark:bg-dark-surface border border-light-border dark:border-dark-border rounded-lg p-xl flex flex-col gap-md transition-all duration-state-change">
+                <div class="flex items-center justify-between">
+                  <span id="pv-tag" data-design-text-token="label" class="font-label text-label uppercase text-light-accent dark:text-dark-accent">JOURNAL</span>
+                  <span id="pv-locale" data-design-text-token="code" class="font-code text-code text-light-text-muted dark:text-dark-text-muted">en-US</span>
+                </div>
+                <h2 id="pv-title" class="font-display text-display text-light-text dark:text-dark-text text-balance">Winter Dispatch 2026</h2>
+                <p id="pv-summary" class="font-body text-body text-light-text-muted dark:text-dark-text-muted text-pretty"></p>
+                <hr class="border-light-border dark:border-dark-border">
+                <div id="pv-body" class="font-body text-body text-light-text dark:text-dark-text flex flex-col gap-md leading-relaxed"></div>
+              </article>
+            </div>
+          </section>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <!-- Command Palette & Toast -->
+  <div id="cmd-modal" hidden class="fixed inset-0 z-50 flex items-start justify-center pt-[12vh] px-lg bg-dark-background/70">
+    <div role="dialog" aria-modal="true" aria-label="Command palette" class="w-full max-w-[560px] bg-light-surface dark:bg-dark-surface border border-light-border dark:border-dark-border rounded-lg shadow-[0_8px_24px_rgba(0,0,0,0.35)] overflow-hidden">
+      <div class="flex items-center gap-sm px-lg h-[48px] border-b border-light-border dark:border-dark-border">
+        <span class="material-symbols-outlined text-[18px] text-light-text-muted dark:text-dark-text-muted" aria-hidden="true">search</span>
+        <input id="cmd-input" type="text" placeholder="Jump to screen or run command..." class="w-full bg-transparent border-0 focus:ring-0 font-body text-body text-light-text dark:text-dark-text">
+        <kbd class="font-code text-code text-light-text-muted dark:text-dark-text-muted">ESC</kbd>
+      </div>
+      <ul id="cmd-list" class="max-h-[320px] overflow-y-auto p-sm divide-y divide-light-border/40 dark:divide-dark-border/40"></ul>
+    </div>
+  </div>
+
+  <div id="toast" hidden role="status" class="fixed bottom-lg right-lg z-50 bg-light-surface-raised dark:bg-dark-surface-raised border border-light-border dark:border-dark-border border-l-4 border-l-light-accent dark:border-l-dark-accent rounded-md px-lg py-md shadow-[0_8px_24px_rgba(0,0,0,0.35)] flex items-center gap-md">
+    <span id="toast-msg" data-design-text-token="small" class="font-small text-small text-light-text dark:text-dark-text"></span>
+  </div>
+
+    <script src="/js/core.js"></script>
+  <script src="/js/pages.js"></script>
+</body></html>
