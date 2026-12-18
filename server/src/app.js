@@ -1,4 +1,4 @@
-require('./config/mongoose'); // must load before any model
+const mongoose = require('./config/mongoose'); // must load before any model
 const path = require('path');
 const express = require('express');
 const helmet = require('helmet');
@@ -8,6 +8,32 @@ const { notFound, errorHandler } = require('./middleware/errorHandler');
 const app = express();
 if (env.trustProxy) app.set('trust proxy', env.trustProxy);
 app.disable('x-powered-by');
+
+// Ensure MongoDB is connected before handling requests.
+// Reuses the connection across Vercel function invocations.
+let connectionPromise;
+
+app.use(async (req, res, next) => {
+  try {
+    if (mongoose.connection.readyState !== 1) {
+      if (!connectionPromise) {
+        connectionPromise = mongoose.connect(env.mongoUri, {
+          serverSelectionTimeoutMS: 5000,
+          maxPoolSize: 10,
+        }).catch((error) => {
+          connectionPromise = null;
+          throw error;
+        });
+      }
+
+      await connectionPromise;
+    }
+
+    next();
+  } catch (error) {
+    next(error);
+  }
+});
 
 // No inline scripts exist in the pages, so script-src stays locked to our own files.
 app.use(
